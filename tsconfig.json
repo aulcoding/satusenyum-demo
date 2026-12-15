@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  // For the shadcn CLI, which resolves `@/` from THIS file. It compiles
+  // nothing — `files: []` above — so this is not a duplicate of
+  // tsconfig.app.json's paths, it is the only copy the CLI can see.
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

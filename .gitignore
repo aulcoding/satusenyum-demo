@@ -1,0 +1,14 @@
+.env
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+# NOTE: orval output (src/services/generated*) is deliberately COMMITTED. Its
+# input (api/docs/openapi/v1.yaml) is in this repo, so a regenerate-and-diff job
+# is now possible — until one exists, run `npm run generate` locally.
+src/routeTree.gen.ts
+e2e/.auth/
+
+# The router plugin's scratch files, rewritten on every dev-server start.
+.tanstack/

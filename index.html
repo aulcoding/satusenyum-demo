@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- `data-booting` zeroes every animation and transition duration underneath it
+     (globals.css). It has to be in the served HTML, not set by React: on first
+     paint every component mounts in the same instant and every entrance
+     animation fires at once, so the page visibly assembles itself while the
+     user is already waiting. main.tsx removes it on the first frame. -->
+<html lang="id" data-booting>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href="/src/assets/brand/mark-96.webp" />
+    <title>Alhijrah Peduli</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/no-unstable-nested-components": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "no-unused-expressions": "error",
+
+    "id-length": ["error", { "min": 2, "properties": "never" }],
+    "func-style": ["error", "declaration"],
+    "prefer-arrow-callback": "error",
+    "object-shorthand": ["error", "always", { "avoidExplicitReturnArrows": true }],
+    "no-ternary": "error",
+    "no-nested-ternary": "error",
+    "no-restricted-imports": ["error", { "patterns": ["../**"] }]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**"],
+      "rules": { "func-style": "off", "react/only-export-components": "off" }
+    },
+    { "files": ["src/routes/**"], "rules": { "react/only-export-components": "off" } },
+    {
+      "files": ["src/demo/**"],
+      "rules": {
+        "func-style": "off",
+        "no-ternary": "off",
+        "id-length": "off",
+        "oxc/no-map-spread": "off"
+      }
+    },
+    {
+      "files": ["src/services/generated/**", "src/routeTree.gen.ts"],
+      "rules": {
+        "no-ternary": "off",
+        "no-nested-ternary": "off",
+        "object-shorthand": "off",
+        "id-length": "off",
+        "func-style": "off",
+        "max-lines-per-function": "off",
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "e2e/**"],
+      "rules": { "max-lines-per-function": "off" }
+    },
+    { "files": ["e2e/**"], "rules": { "no-await-in-loop": "off" } }
+  ]
+}
