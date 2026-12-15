@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { HandHeart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { copy } from "@/lib/copy";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,12 @@ export function PublicHeader() {
     return "top-2.5 h-14 border border-transparent bg-transparent px-0 md:top-6 md:h-12";
   }
 
+  function toggleTone() {
+    if (onHome) return "text-white hover:bg-white/15";
+
+    return "text-foreground hover:bg-accent";
+  }
+
   return (
     <header
       className={cn(
@@ -65,11 +72,14 @@ export function PublicHeader() {
       <Link to="/" className="flex h-11 items-center">
         <Logo />
       </Link>
-      <Button asChild variant="cta" size="lg" className="h-11 px-4">
-        <Link to="/" hash="kampanye">
-          <HandHeart strokeWidth={1.75} aria-hidden /> {copy.home.donasi}
-        </Link>
-      </Button>
+      <div className="flex items-center gap-1">
+        <ThemeToggle className={toggleTone()} />
+        <Button asChild variant="cta" size="lg" className="h-11 px-4">
+          <Link to="/" hash="kampanye">
+            <HandHeart strokeWidth={1.75} aria-hidden /> {copy.home.donasi}
+          </Link>
+        </Button>
+      </div>
     </header>
   );
 }

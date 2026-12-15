@@ -14,6 +14,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { toggleTheme, useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const itemClass =
@@ -77,6 +78,8 @@ function Entry({ item }: { item: Item }) {
 
 /** The console's left rail: the account, the pages, the dark-mode note and the signed-in user. */
 export function AdminSidebar() {
+  const dark = useTheme() === "dark";
+
   return (
     <aside className="sticky top-0 hidden h-svh w-[216px] shrink-0 flex-col border-r border-border bg-muted/60 p-3 lg:flex">
       <div className="flex items-center gap-3 px-1 py-2">
@@ -97,14 +100,27 @@ export function AdminSidebar() {
         ))}
       </nav>
       <div className="space-y-1">
-        <div className={cn(itemClass, "justify-between")}>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={dark}
+          onClick={toggleTheme}
+          className={cn(itemClass, "w-full justify-between hover:text-foreground")}
+        >
           <span className="flex items-center gap-3">
             <Moon size={20} strokeWidth={1.75} aria-hidden /> Mode gelap
           </span>
-          <span className="flex h-5 w-9 items-center rounded-full bg-input/60 px-0.5" aria-hidden>
+          <span
+            className={cn(
+              "flex h-5 w-9 items-center rounded-full px-0.5 transition-colors",
+              dark && "justify-end bg-primary",
+              !dark && "bg-input/60",
+            )}
+            aria-hidden
+          >
             <span className="size-4 rounded-full bg-card shadow-card" />
           </span>
-        </div>
+        </button>
         <Link to="/" className={cn(itemClass, "hover:text-foreground")}>
           <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden /> Lihat situs
         </Link>

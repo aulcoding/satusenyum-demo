@@ -9,6 +9,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/webp" href="/src/assets/brand/mark-96.webp" />
+    <script>
+      // Dark or light before first paint: the saved choice, else the OS. lib/theme.ts owns it after.
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (error) {}
+    </script>
     <title>Alhijrah Peduli</title>
   </head>
   <body>

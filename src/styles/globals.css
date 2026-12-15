@@ -20,10 +20,11 @@
   src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
 }
 
-/* Dark mode follows the phone's setting (DESIGN.md), so `dark:` is a media
-   query, not a `.dark` class. The colours swap in the dark `:root` below; the
-   `dark:` variants shadcn writes into its components still compile against it. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Dark mode starts from the phone's setting (DESIGN.md) and the visitor can flip it: lib/theme.ts
+   sets `data-theme` on <html> (index.html does it before first paint, from the saved choice or
+   the OS). The colours swap in the dark `:root` below; the `dark:` variants shadcn writes into
+   its components compile against the same attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Design tokens — the single source. mockups/ imports this file directly, so a
@@ -138,47 +139,45 @@
    component needs a `dark:` class to be right. Two do on purpose, because they
    change surface rather than colour: the lockup's mark gets a light tile, and the
    footer moves from the green to the deep green. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1713; /* green night */
-    --foreground: #e8f1ec;
-    --card: #16211b;
-    --card-foreground: #e8f1ec;
-    --popover: #16211b;
-    --popover-foreground: #e8f1ec;
-    --muted: #1c2a23;
-    --muted-foreground: #a3b5aa;
-    --accent: #173a29;
-    --accent-foreground: #a6e3c3;
-    --secondary: #3a2f0c;
-    --secondary-foreground: #f6cf63;
-    --border: #26362d;
-    --input: #5f7268; /* 3.5:1 on background */
-    --destructive: #f07c8a;
-    --destructive-foreground: #0f1713;
-    --success: #72c29a;
-    --success-foreground: #0f1713;
-    --warning: #33280f;
-    --warning-foreground: #f2c66b;
-    --chart-2: #72c29a;
-    --chart-3: #f2c66b;
-    --chart-4: #a3b5aa;
-    --chart-5: #f07c8a;
-    --sidebar: #16211b;
-    --sidebar-foreground: #e8f1ec;
-    --sidebar-accent: #1c2a23;
-    --sidebar-accent-foreground: #e8f1ec;
-    --sidebar-border: #26362d;
-    --primary-hover: #6fd0a3;
-    --primary-hover-foreground: #0f1713;
-    --brand-glow: #a6e3c3;
-    --inverse: #0d2a1f; /* a greener night than the page, so a dark section still reads as one */
-    --inverse-glow: #164532;
-    --shadow-card: none;
-    --primary: #4cbf8a; /* the green, lifted for the dark */
-    --primary-foreground: #0f1713;
-    --shadow-overlay: none;
-  }
+:root[data-theme="dark"] {
+  --background: #0f1713; /* green night */
+  --foreground: #e8f1ec;
+  --card: #16211b;
+  --card-foreground: #e8f1ec;
+  --popover: #16211b;
+  --popover-foreground: #e8f1ec;
+  --muted: #1c2a23;
+  --muted-foreground: #a3b5aa;
+  --accent: #173a29;
+  --accent-foreground: #a6e3c3;
+  --secondary: #3a2f0c;
+  --secondary-foreground: #f6cf63;
+  --border: #26362d;
+  --input: #5f7268; /* 3.5:1 on background */
+  --destructive: #f07c8a;
+  --destructive-foreground: #0f1713;
+  --success: #72c29a;
+  --success-foreground: #0f1713;
+  --warning: #33280f;
+  --warning-foreground: #f2c66b;
+  --chart-2: #72c29a;
+  --chart-3: #f2c66b;
+  --chart-4: #a3b5aa;
+  --chart-5: #f07c8a;
+  --sidebar: #16211b;
+  --sidebar-foreground: #e8f1ec;
+  --sidebar-accent: #1c2a23;
+  --sidebar-accent-foreground: #e8f1ec;
+  --sidebar-border: #26362d;
+  --primary-hover: #6fd0a3;
+  --primary-hover-foreground: #0f1713;
+  --brand-glow: #a6e3c3;
+  --inverse: #0d2a1f; /* a greener night than the page, so a dark section still reads as one */
+  --inverse-glow: #164532;
+  --shadow-card: none;
+  --primary: #4cbf8a; /* the green, lifted for the dark */
+  --primary-foreground: #0f1713;
+  --shadow-overlay: none;
 }
 
 @theme inline {
@@ -373,7 +372,10 @@
 
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
   body {
     background: var(--color-background);

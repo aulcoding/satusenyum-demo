@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { hydrateSession } from "@/lib/api-client";
 import { useAuthStore } from "@/lib/auth-store";
 import { copy } from "@/lib/copy";
@@ -44,10 +45,11 @@ function AdminLayout() {
               {copy.admin.campaigns}
             </Link>
           </div>
+          <ThemeToggle className="ml-auto text-muted-foreground hover:text-foreground" />
           {/* Below sm the word is for screen readers only. */}
           <button
             type="button"
-            className="ml-auto inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2.5 text-small font-medium text-muted-foreground hover:text-foreground"
+            className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2.5 text-small font-medium text-muted-foreground hover:text-foreground"
             onClick={() =>
               signOut.mutate(undefined, { onSettled: () => navigate({ to: "/admin/masuk" }) })
             }
